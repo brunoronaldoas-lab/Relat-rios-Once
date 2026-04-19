@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Métricas — Dr. Saulo Wilkerson</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #faf9f7;
+    --bg2:      #f4f2ef;
+    --bg3:      #edeae5;
+    --white:    #ffffff;
+    --border:   #e8e4de;
+    --border2:  #d8d3cb;
+    --ink:      #1a1714;
+    --ink2:     #4a4540;
+    --ink3:     #8a857d;
+    --ink4:     #b8b3ab;
+    --accent:   #2c4a3e;
+    --accent2:  #3d6b5c;
+    --red:      #8b2e2e;
+    --red-bg:   #fdf4f4;
+    --red-bdr:  #e8c4c4;
+    --gold:     #7a5c2e;
+    --gold-bg:  #fdf8f0;
+    --green:    #2e5e3e;
+    --green-bg: #f0f7f2;
+    --warn:     #7a4e2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 72px 48px 96px; }
+
+  /* ── HEADER ──────────────────────────── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 40px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+    animation: rise 0.7s ease both;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .period-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 4px;
+  }
+
+  .period-dates {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink2);
+  }
+
+  .once-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+  }
+
+  /* ── CRITICAL ALERT — FIRST ──────────── */
+  .critical-first {
+    background: var(--red-bg);
+    border: 1px solid var(--red-bdr);
+    border-left: 3px solid var(--red);
+    border-radius: 8px;
+    padding: 32px 36px;
+    margin-bottom: 64px;
+    animation: rise 0.7s 0.05s ease both;
+  }
+
+  .critical-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .critical-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: white;
+  }
+
+  .critical-title-wrap {}
+
+  .critical-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 3px;
+  }
+
+  .critical-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .critical-intro {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--red-bdr);
+  }
+
+  .critical-intro strong { color: var(--red); font-weight: 600; }
+
+  .signals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .signal {
+    background: white;
+    border: 1px solid var(--red-bdr);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .signal-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--red);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .signal-body {}
+  .signal-label { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .signal-desc { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+  .critical-impact {
+    background: white;
+    border: 1px solid var(--red-bdr);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.8;
+  }
+
+  .critical-impact strong { color: var(--red); font-weight: 600; }
+
+  /* ── SECTION LABEL ───────────────────── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── KPI GRID ────────────────────────── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 56px;
+    animation: rise 0.7s 0.1s ease both;
+  }
+
+  .kpi {
+    background: var(--white);
+    padding: 28px 24px;
+    position: relative;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 12px;
+  }
+
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .kpi-note {
+    font-size: 12px;
+    color: var(--ink3);
+  }
+
+  .kpi-note.up { color: var(--green); font-weight: 500; }
+  .kpi-note.down { color: var(--red); font-weight: 500; }
+  .kpi-note.warn { color: var(--warn); font-weight: 500; }
+
+  .kpi-flag {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+
+  .kpi-flag.warn { background: #fef3e8; color: var(--warn); }
+  .kpi-flag.ok { background: var(--green-bg); color: var(--green); }
+
+  .kpi-compare {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .kpi-compare-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kpi-compare-label { font-size: 11px; color: var(--ink4); }
+  .kpi-compare-val { font-size: 11px; font-weight: 600; color: var(--ink3); }
+
+  .kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  .kpi-delta.up { background: var(--green-bg); color: var(--green); }
+  .kpi-delta.down { background: var(--red-bg); color: var(--red); }
+  .kpi-delta.neutral { background: var(--bg2); color: var(--ink3); }
+
+  .kpi-asterisk {
+    font-size: 10px;
+    color: var(--ink4);
+    margin-top: 5px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ── TWO COL ─────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 56px; animation: rise 0.7s 0.15s ease both; }
+
+  .panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 24px;
+  }
+
+  .panel-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 22px;
+  }
+
+  /* bars */
+  .bar-row { margin-bottom: 18px; }
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+
+  .bar-meta .lbl { font-size: 13px; color: var(--ink2); font-weight: 400; }
+  .bar-meta .pct { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+
+  .bar-track {
+    height: 4px;
+    background: var(--bg2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .bar-fill.secondary { background: var(--border2); }
+  .bar-fill.tertiary { background: var(--bg3); border: 1px solid var(--border); }
+
+  /* ── TOP POSTS ───────────────────────── */
+  .posts-section { margin-bottom: 56px; animation: rise 0.7s 0.2s ease both; }
+
+  .posts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  .post-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .post-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .post-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .post-date { font-size: 11px; color: var(--ink4); margin-bottom: 10px; }
+
+  .post-desc {
+    font-size: 12px;
+    color: var(--ink2);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .post-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .post-tag.reel { background: var(--bg2); color: var(--accent); }
+  .post-tag.post { background: var(--gold-bg); color: var(--gold); }
+
+  /* ── CITIES ──────────────────────────── */
+  .cities-section { margin-bottom: 56px; animation: rise 0.7s 0.25s ease both; }
+
+  .cities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .city-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .city-row:last-child { border-bottom: none; }
+
+  .city-left { display: flex; align-items: center; gap: 10px; }
+
+  .city-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .city-dot.d2 { background: var(--border2); }
+  .city-dot.d3 { background: var(--ink4); }
+  .city-dot.new { background: var(--gold); }
+
+  .city-name { font-size: 13px; color: var(--ink2); }
+  .city-pct { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+
+  .city-new-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-bg);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #e8d4a0;
+  }
+
+  .jp-note {
+    margin-top: 14px;
+    padding: 14px 18px;
+    background: var(--gold-bg);
+    border: 1px solid #e8d4a0;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  .jp-note strong { color: var(--gold); font-weight: 600; }
+
+  /* ── FINDINGS ────────────────────────── */
+  .findings-section { margin-bottom: 56px; animation: rise 0.7s 0.3s ease both; }
+
+  .findings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .finding {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 20px;
+    transition: border-color 0.2s;
+  }
+
+  .finding:hover { border-color: var(--accent); }
+
+  .finding-icon { font-size: 18px; margin-bottom: 12px; }
+
+  .finding-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .finding-text { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+
+  /* ── ATTENTION ───────────────────────── */
+  .attention-section { margin-bottom: 56px; animation: rise 0.7s 0.35s ease both; }
+
+  .attention-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .attention-card {
+    background: #fffbf7;
+    border: 1px solid #eddcc4;
+    border-radius: 10px;
+    padding: 22px 20px;
+  }
+
+  .attention-card .finding-title { color: var(--warn); }
+
+  /* ── PRIORITIES ──────────────────────── */
+  .priorities-section { margin-bottom: 56px; animation: rise 0.7s 0.4s ease both; }
+
+  .priorities-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .priority {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .priority:hover { border-color: var(--accent); }
+
+  .p-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--border2);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .p-body {}
+  .p-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .p-text { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+
+  /* ── TABLE ───────────────────────────── */
+  .table-section { margin-bottom: 56px; animation: rise 0.7s 0.45s ease both; }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead th {
+    padding: 10px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    text-align: left;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child { border-radius: 0 8px 0 0; }
+
+  tbody td {
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--ink3);
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  tbody td:first-child { color: var(--ink); font-weight: 500; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+  tbody tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+
+  .t-ok { color: var(--green); font-weight: 600; font-size: 12px; }
+  .t-warn { color: var(--warn); font-weight: 600; font-size: 12px; }
+  .t-bad { color: var(--red); font-weight: 600; font-size: 12px; }
+  .t-new { color: var(--gold); font-weight: 600; font-size: 12px; }
+
+  /* ── FOOTER ──────────────────────────── */
+  .footer {
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: rise 0.7s 0.5s ease both;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-meta {
+    font-size: 12px;
+    color: var(--ink4);
+    text-align: right;
+  }
+
+  /* ── DIVIDER ─────────────────────────── */
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+  /* ── ANIM ────────────────────────────── */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ──────────────────────── */
+  @media (max-width: 680px) {
+    .page { padding: 40px 20px 60px; }
+    .header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .cities-grid, .findings-grid, .attention-grid, .priorities-list { grid-template-columns: 1fr; }
+    .posts-grid { grid-template-columns: 1fr 1fr; }
+    .signals-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header" style="animation: rise 0.7s ease both;">
+    <div>
+      <div class="header-eyebrow">Relatório Mensal · Instagram</div>
+      <h1>Dr. <em>Saulo Wilkerson</em></h1>
+    </div>
+    <div class="header-right">
+      <div class="period-label">Período analisado</div>
+      <div class="period-dates">20 mar – 18 abr</div>
+      <div class="once-tag">Once</div>
+    </div>
+  </header>
+
+  <!-- ⚠ CRITICAL — PRIMEIRO, ANTES DE TUDO -->
+  <div class="critical-first">
+    <div class="critical-header">
+      <div class="critical-icon">⚠</div>
+      <div class="critical-title-wrap">
+        <div class="critical-eyebrow">Leia antes dos resultados</div>
+        <div class="critical-title">Indícios fortes de seguidores comprados no histórico do perfil</div>
+      </div>
+    </div>
+    <p class="critical-intro">
+      Antes de apresentar os números deste mês, é necessário contextualizar um fator estrutural que <strong>impacta diretamente todos os resultados abaixo.</strong> O perfil apresenta sinais claros de que parte da base de seguidores foi adquirida de forma não orgânica — e isso distorce métricas como alcance, taxa de engajamento e distribuição algorítmica.
+    </p>
+    <div class="signals-grid">
+      <div class="signal">
+        <div class="signal-num">01</div>
+        <div class="signal-body">
+          <div class="signal-label">Base inflada, alcance comprimido</div>
+          <div class="signal-desc">12.585 seguidores, mas apenas 10.991 contas alcançadas. Em perfis orgânicos, o alcance entre seguidores é substancialmente maior.</div>
+        </div>
+      </div>
+      <div class="signal">
+        <div class="signal-num">02</div>
+        <div class="signal-body">
+          <div class="signal-label">Taxa de engajamento de 0,89%</div>
+          <div class="signal-desc">Muito abaixo do padrão saudável para o nicho odontológico local (2%–4%). A base de seguidores não interage proporcionalmente ao seu tamanho.</div>
+        </div>
+      </div>
+      <div class="signal">
+        <div class="signal-num">03</div>
+        <div class="signal-body">
+          <div class="signal-label">Queda abrupta no gráfico</div>
+          <div class="signal-desc">–57 seguidores em um único dia próximo a 20 de março. Padrão característico de remoção em lote de contas falsas pelo próprio Instagram.</div>
+        </div>
+      </div>
+      <div class="signal">
+        <div class="signal-num">04</div>
+        <div class="signal-body">
+          <div class="signal-label">504 deixaram de seguir</div>
+          <div class="signal-desc">Alto índice de saída em 30 dias — audiência desalinhada com o conteúdo do nicho, típica de bases adquiridas fora do público real.</div>
+        </div>
+      </div>
+    </div>
+    <div class="critical-impact">
+      <strong>Como isso afeta o que você vai ver abaixo:</strong> o algoritmo do Instagram avalia desempenho pela proporção de engajamento em relação à base. Com a base inflada, o conteúdo recebe menos distribuição mesmo sendo bom — o que explica números de alcance e interação abaixo do potencial real. A reversão desse cenário leva de <strong>3 a 6 meses</strong> de conteúdo consistente. A estratégia de Stories intensivos que implementamos é a resposta direta a esse cenário: alcança a audiência real sem depender da distribuição algorítmica.
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="section-label">Visão geral do período</div>
+  <div class="kpi-grid" style="animation: rise 0.7s 0.1s ease both;">
+
+    <!-- Visualizações -->
+    <div class="kpi">
+      <div class="kpi-label">Visualizações</div>
+      <div class="kpi-value">109K</div>
+      <div class="kpi-compare">
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Este mês</span>
+          <span class="kpi-compare-val">109.014</span>
+        </div>
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Mês anterior</span>
+          <span class="kpi-compare-val">103.000 ⓘ</span>
+        </div>
+        <div class="kpi-delta up">↑ +5,8% orgânico</div>
+        <div class="kpi-asterisk">ⓘ Período anterior contou com post impulsionado pago — crescimento real deste mês é mais expressivo.</div>
+      </div>
+    </div>
+
+    <!-- Contas alcançadas -->
+    <div class="kpi">
+      <div class="kpi-flag warn">⚠ Atenção</div>
+      <div class="kpi-label">Contas alcançadas</div>
+      <div class="kpi-value">10,9K</div>
+      <div class="kpi-compare">
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Este mês</span>
+          <span class="kpi-compare-val">10.991</span>
+        </div>
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Mês anterior</span>
+          <span class="kpi-compare-val">11.960 ⓘ</span>
+        </div>
+        <div class="kpi-delta down">↓ –8,2%</div>
+        <div class="kpi-asterisk">ⓘ Queda influenciada pela ausência de impulsionamento e pela baixa distribuição causada por seguidores não orgânicos.</div>
+      </div>
+    </div>
+
+    <!-- Interações -->
+    <div class="kpi">
+      <div class="kpi-flag warn">⚠ Atenção</div>
+      <div class="kpi-label">Interações</div>
+      <div class="kpi-value">974</div>
+      <div class="kpi-compare">
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Este mês</span>
+          <span class="kpi-compare-val">974</span>
+        </div>
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Mês anterior</span>
+          <span class="kpi-compare-val">—</span>
+        </div>
+        <div class="kpi-delta neutral">Sem dado anterior</div>
+        <div class="kpi-asterisk">Taxa de 0,89% vs base de seguidores — padrão saudável para o nicho é 2%–4%.</div>
+      </div>
+    </div>
+
+    <!-- Visitas ao perfil -->
+    <div class="kpi">
+      <div class="kpi-flag ok">↑ Forte</div>
+      <div class="kpi-label">Visitas ao perfil</div>
+      <div class="kpi-value">2.480</div>
+      <div class="kpi-compare">
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Este mês</span>
+          <span class="kpi-compare-val">2.480</span>
+        </div>
+        <div class="kpi-compare-row">
+          <span class="kpi-compare-label">Mês anterior</span>
+          <span class="kpi-compare-val">1.497</span>
+        </div>
+        <div class="kpi-delta up">↑ +66,6%</div>
+        <div class="kpi-asterisk">Melhor indicador do mês — mostra que o conteúdo está gerando curiosidade e atraindo novos visitantes.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DISTRIBUIÇÃO -->
+  <div class="section-label" style="animation: rise 0.7s 0.15s ease both;">Distribuição por formato</div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title">Visualizações</div>
+      <div class="bar-row">
+        <div class="bar-meta"><span class="lbl">Stories</span><span class="pct">80,8%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:80.8%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span class="lbl">Posts</span><span class="pct">11,9%</span></div>
+        <div class="bar-track"><div class="bar-fill secondary" style="width:11.9%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span class="lbl">Reels</span><span class="pct">7,3%</span></div>
+        <div class="bar-track"><div class="bar-fill tertiary" style="width:7.3%"></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Interações</div>
+      <div class="bar-row">
+        <div class="bar-meta"><span class="lbl">Stories</span><span class="pct">58,7%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:58.7%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span class="lbl">Reels</span><span class="pct">22,3%</span></div>
+        <div class="bar-track"><div class="bar-fill secondary" style="width:22.3%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span class="lbl">Posts</span><span class="pct">19,1%</span></div>
+        <div class="bar-track"><div class="bar-fill tertiary" style="width:19.1%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP POSTS -->
+  <div class="section-label" style="animation: rise 0.7s 0.2s ease both;">Conteúdos de maior alcance</div>
+  <div class="posts-section">
+    <div class="posts-grid">
+      <div class="post-card">
+        <div class="post-num">3,5K</div>
+        <div class="post-date">14 abr</div>
+        <div class="post-desc">Dr. Saulo e parceira de cirurgia — maior alcance do período</div>
+        <span class="post-tag reel">Reel</span>
+      </div>
+      <div class="post-card">
+        <div class="post-num">2,6K</div>
+        <div class="post-date">10 abr</div>
+        <div class="post-desc">Foto profissional acolhedora — 48 curtidas</div>
+        <span class="post-tag reel">Reel</span>
+      </div>
+      <div class="post-card">
+        <div class="post-num">2,5K</div>
+        <div class="post-date">7 abr</div>
+        <div class="post-desc">Foto em evento — 127 curtidas, melhor post do mês</div>
+        <span class="post-tag post">Post</span>
+      </div>
+      <div class="post-card">
+        <div class="post-num">2,4K</div>
+        <div class="post-date">24 mar</div>
+        <div class="post-desc">"Você evita sorrir em foto?" — 73 curtidas</div>
+        <span class="post-tag post">Post</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIDADES -->
+  <div class="section-label" style="animation: rise 0.7s 0.25s ease both;">Público por cidade</div>
+  <div class="cities-section">
+    <div class="cities-grid">
+      <div class="panel">
+        <div class="panel-title">Visualizações</div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot"></div><span class="city-name">Recife</span></div>
+          <span class="city-pct">17,5%</span>
+        </div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot d2"></div><span class="city-name">Paulista (PE)</span></div>
+          <span class="city-pct">17,3%</span>
+        </div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot d3"></div><span class="city-name">Jaboatão dos Guararapes</span></div>
+          <span class="city-pct">10,1%</span>
+        </div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot d3"></div><span class="city-name">Olinda</span></div>
+          <span class="city-pct">3,5%</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Interações</div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot d2"></div><span class="city-name">Paulista (PE)</span></div>
+          <span class="city-pct">27,4%</span>
+        </div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot"></div><span class="city-name">Recife</span></div>
+          <span class="city-pct">27,2%</span>
+        </div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot d3"></div><span class="city-name">Jaboatão dos Guararapes</span></div>
+          <span class="city-pct">13,8%</span>
+        </div>
+        <div class="city-row">
+          <div class="city-left"><div class="city-dot new"></div><span class="city-name">João Pessoa (PB)</span></div>
+          <span class="city-new-badge">Expandindo</span>
+        </div>
+      </div>
+    </div>
+    <div class="jp-note">
+      <strong>João Pessoa em expansão —</strong> O Dr. Saulo está iniciando atendimentos na região de João Pessoa (PB) e o público já aparece nos dados de interação. A estratégia de conteúdo passa a incluir menção explícita às duas praças — Recife/PE e João Pessoa/PB — em legendas e hashtags para acelerar o crescimento orgânico na nova região.
+    </div>
+  </div>
+
+  <!-- O QUE FUNCIONA -->
+  <div class="section-label" style="animation: rise 0.7s 0.3s ease both;">O que está funcionando</div>
+  <div class="findings-section">
+    <div class="findings-grid">
+      <div class="finding">
+        <div class="finding-icon">📱</div>
+        <div class="finding-title">Stories é o motor</div>
+        <div class="finding-text">80,8% das views e 58,7% das interações vêm de Stories. A cobertura implementada está sendo consumida — o público acompanha de perto.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-icon">🎬</div>
+        <div class="finding-title">Reels reagindo</div>
+        <div class="finding-text">22,3% das interações em Reels — acima dos Posts (19,1%). O Reel de 14/abr com 3,5K views e 143 curtidas é o melhor conteúdo do mês.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-icon">📈</div>
+        <div class="finding-title">Perfil crescendo</div>
+        <div class="finding-text">Visitas ao perfil subiram +66,6% em relação ao período anterior. O conteúdo está gerando curiosidade e atraindo novos visitantes.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-icon">📍</div>
+        <div class="finding-title">Público alinhado</div>
+        <div class="finding-text">Recife e Paulista lideram o alcance — exatamente onde o Dr. Saulo atende. O conteúdo está chegando para quem pode virar paciente.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-icon">💬</div>
+        <div class="finding-title">Engajamento ativo</div>
+        <div class="finding-text">70 comentários e 29 compartilhamentos no período. O conteúdo educativo está gerando conversa e sendo distribuído pela audiência.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-icon">🆕</div>
+        <div class="finding-title">João Pessoa surgindo</div>
+        <div class="finding-text">Nova praça já aparece nos dados. Com menção estratégica nas legendas e hashtags, o crescimento na região vai acelerar.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATENÇÃO -->
+  <div class="section-label" style="animation: rise 0.7s 0.35s ease both;">Pontos de atenção</div>
+  <div class="attention-section">
+    <div class="attention-grid">
+      <div class="attention-card">
+        <div class="finding-icon">📉</div>
+        <div class="finding-title">Reels abaixo do potencial</div>
+        <div class="finding-text">7,3% das visualizações totais. Precisamos aumentar cadência para pelo menos 2 Reels por semana para ativar o canal de descoberta.</div>
+      </div>
+      <div class="attention-card">
+        <div class="finding-icon">🔖</div>
+        <div class="finding-title">Salvamentos muito baixos</div>
+        <div class="finding-text">Apenas 6 salvamentos no período. É o sinal mais valorizado pelo algoritmo. Os carrosseis precisam de CTA explícito de "salve".</div>
+      </div>
+      <div class="attention-card">
+        <div class="finding-icon">🔗</div>
+        <div class="finding-title">Cliques em links caindo</div>
+        <div class="finding-text">Toques em links externos caíram –4,3%. O perfil gera visitas mas não converte em clique. CTAs nas legendas precisam ser mais diretos.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRÓXIMO MÊS -->
+  <div class="section-label" style="animation: rise 0.7s 0.4s ease both;">Foco para o próximo mês</div>
+  <div class="priorities-section">
+    <div class="priorities-list">
+      <div class="priority">
+        <div class="p-num">01</div>
+        <div class="p-body">
+          <div class="p-title">Aumentar Reels</div>
+          <div class="p-text">Mínimo 2 por semana para ativar o canal de descoberta e compensar a distribuição reduzida pelo algoritmo.</div>
+        </div>
+      </div>
+      <div class="priority">
+        <div class="p-num">02</div>
+        <div class="p-body">
+          <div class="p-title">CTA de salvamento</div>
+          <div class="p-text">Incluir "salve esse post" explicitamente nos carrosseis educativos — sinal mais valorizado pelo algoritmo.</div>
+        </div>
+      </div>
+      <div class="priority">
+        <div class="p-num">03</div>
+        <div class="p-body">
+          <div class="p-title">Ativar João Pessoa</div>
+          <div class="p-text">Incluir a nova praça nas legendas e hashtags para acelerar crescimento orgânico na região.</div>
+        </div>
+      </div>
+      <div class="priority">
+        <div class="p-num">04</div>
+        <div class="p-body">
+          <div class="p-title">Revisar link da bio</div>
+          <div class="p-text">Facilitar o clique e melhorar a jornada de quem visita o perfil para aumentar conversão em agendamentos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELA -->
+  <div class="section-label" style="animation: rise 0.7s 0.45s ease both;">Resumo executivo</div>
+  <div class="table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>Resultado</th>
+          <th>Leitura</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Visualizações totais</td><td>109.014</td><td>Volume expressivo para o primeiro mês</td><td class="t-ok">✓ Forte</td></tr>
+        <tr><td>Contas alcançadas</td><td>10.991</td><td>Abaixo do esperado vs base de seguidores</td><td class="t-warn">⚠ Atenção</td></tr>
+        <tr><td>Interações</td><td>974</td><td>Taxa baixa relativa à base (0,89%)</td><td class="t-warn">⚠ Atenção</td></tr>
+        <tr><td>Visitas ao perfil</td><td>+66,6%</td><td>Crescimento consistente e saudável</td><td class="t-ok">✓ Forte</td></tr>
+        <tr><td>Stories</td><td>80,8% das views</td><td>Motor do perfil — cobertura funcionando</td><td class="t-ok">✓ Forte</td></tr>
+        <tr><td>Reels</td><td>7,3% das views</td><td>Canal de descoberta subutilizado</td><td class="t-warn">⚠ Crescer</td></tr>
+        <tr><td>Salvamentos</td><td>6</td><td>Muito baixo — impacta distribuição</td><td class="t-bad">✗ Crítico</td></tr>
+        <tr><td>João Pessoa (PB)</td><td>Iniciando</td><td>Nova praça com potencial a desenvolver</td><td class="t-new">↗ Expandindo</td></tr>
+        <tr><td>Seguidores comprados</td><td>Indícios fortes</td><td>Impacta todos os resultados — reversão em 3–6 meses</td><td class="t-bad">✗ Crítico</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">Once</div>
+    <div class="footer-meta">
+      Agência de Gerenciamento de Perfil<br>
+      Relatório Mensal · Abril 2025
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
